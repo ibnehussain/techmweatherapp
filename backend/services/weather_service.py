@@ -2,6 +2,7 @@ from datetime import datetime, timezone
 import requests
 from config import Config
 from cache.cache_manager import cache_manager
+from db.cities_db import get_stub_weather, get_stub_forecast
 
 
 class WeatherService:
@@ -19,6 +20,14 @@ class WeatherService:
         if cached:
             return cached, 200
 
+        # Fall back to in-memory DB when no API key is configured
+        if not self.api_key:
+            data = get_stub_weather(city, units)
+            if data:
+                cache_manager.set(cache_key, data)
+                return data, 200
+            return {'error': 'City not found'}, 404
+
         raw, error = self._fetch('/weather', {'q': city, 'units': units})
         if error:
             return error
@@ -32,6 +41,14 @@ class WeatherService:
         cached = cache_manager.get(cache_key)
         if cached:
             return cached, 200
+
+        # Fall back to in-memory DB when no API key is configured
+        if not self.api_key:
+            data = get_stub_forecast(city, units)
+            if data:
+                cache_manager.set(cache_key, data)
+                return data, 200
+            return {'error': 'City not found'}, 404
 
         raw, error = self._fetch('/forecast', {'q': city, 'units': units, 'cnt': 40})
         if error:

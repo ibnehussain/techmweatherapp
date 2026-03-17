@@ -1,6 +1,7 @@
 import re
 from flask import Blueprint, request, jsonify
 from services.weather_service import WeatherService
+from db.cities_db import get_all_cities
 
 weather_bp = Blueprint('weather', __name__)
 service = WeatherService()
@@ -16,6 +17,12 @@ def _validate_params(city: str, units: str):
     if units not in ('metric', 'imperial'):
         return 'Units must be metric or imperial', 400
     return None, None
+
+
+@weather_bp.route('/cities', methods=['GET'])
+def list_cities():
+    """Return the list of major cities available in the in-memory database."""
+    return jsonify({'cities': get_all_cities()}), 200
 
 
 @weather_bp.route('/weather', methods=['GET'])
