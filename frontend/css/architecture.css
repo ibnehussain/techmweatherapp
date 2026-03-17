@@ -1,0 +1,322 @@
+/* ============================================================
+   Architecture page — layout & diagram styles
+   ============================================================ */
+
+/* Page header back-link */
+.back-link {
+  color: var(--clr-primary);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.back-link:hover { text-decoration: underline; }
+
+.page-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--clr-text);
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--clr-border);
+  padding-bottom: 12px;
+}
+
+/* ── Diagram section wrapper ─────────────────────────────── */
+.diagram-section {
+  margin-bottom: 48px;
+}
+
+.diagram-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--clr-primary);
+  margin-bottom: 8px;
+}
+
+.diagram-desc {
+  font-size: 0.88rem;
+  color: var(--clr-muted);
+  margin-bottom: 20px;
+  max-width: 680px;
+  line-height: 1.6;
+}
+
+/* ── High-level architecture diagram ─────────────────────── */
+.arch-diagram {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.layer {
+  width: 100%;
+  border-radius: var(--radius);
+  border: 1px solid var(--clr-border);
+  overflow: hidden;
+}
+
+.layer-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 6px 16px;
+  color: #0f172a;
+}
+
+.layer-inner {
+  padding: 16px 20px 20px;
+}
+
+.layer-browser  { background: var(--clr-surface); }
+.layer-browser  .layer-label { background: #3b82f6; }
+
+.layer-backend  { background: var(--clr-surface); }
+.layer-backend  .layer-label { background: #8b5cf6; }
+
+.layer-owm      { background: var(--clr-surface); }
+.layer-owm      .layer-label { background: #10b981; }
+
+/* Component row inside browser layer */
+.component-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.component {
+  flex: 1;
+  min-width: 120px;
+  background: var(--clr-surface-2);
+  border: 1px solid var(--clr-border);
+  border-radius: 8px;
+  padding: 12px;
+  text-align: center;
+}
+
+.comp-icon { font-size: 1.4rem; margin-bottom: 4px; }
+.comp-icon.large { font-size: 2.4rem; }
+.comp-name { font-size: 0.85rem; font-weight: 700; }
+.comp-sub  { font-size: 0.75rem; color: var(--clr-muted); margin-top: 2px; }
+
+.layer-note {
+  font-size: 0.78rem;
+  color: var(--clr-muted);
+  margin-top: 8px;
+}
+
+.env-note { color: #fbbf24; }
+
+/* Backend pipeline */
+.backend-pipeline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pipe-step {
+  flex: 1;
+  min-width: 110px;
+  background: var(--clr-surface-2);
+  border: 1px solid var(--clr-border);
+  border-radius: 8px;
+  padding: 10px 8px;
+  text-align: center;
+}
+
+.pipe-step.highlight-cache {
+  border-color: #fbbf24;
+  background: rgba(251, 191, 36, 0.08);
+}
+
+.pipe-icon { font-size: 1.2rem; }
+.pipe-name { font-size: 0.85rem; font-weight: 700; margin-top: 4px; }
+.pipe-sub  { font-size: 0.72rem; color: var(--clr-muted); margin-top: 2px; }
+
+.pipe-arrow {
+  font-size: 1.4rem;
+  color: var(--clr-primary);
+  flex-shrink: 0;
+}
+
+/* OWM inner */
+.owm-inner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.owm-text {
+  font-size: 0.9rem;
+  color: var(--clr-muted);
+}
+
+/* Flow arrows between layers */
+.flow-arrow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 0;
+  gap: 2px;
+}
+
+.arrow-label {
+  font-size: 0.75rem;
+  color: var(--clr-primary);
+  font-family: monospace;
+  background: rgba(56, 189, 248, 0.08);
+  padding: 3px 10px;
+  border-radius: 4px;
+  border: 1px solid rgba(56, 189, 248, 0.25);
+}
+
+.arrow-line {
+  font-size: 1.4rem;
+  color: var(--clr-primary);
+  line-height: 1;
+}
+
+/* ── Data flow diagram ────────────────────────────────────── */
+.flow-diagram {
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius);
+  padding: 20px;
+  overflow-x: auto;
+}
+
+.flow-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 2px;
+  min-width: 600px;
+}
+
+.flow-col-header {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 8px 12px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.browser-col  { background: rgba(59, 130, 246, 0.15); color: #93c5fd; }
+.backend-col  { background: rgba(139, 92, 246, 0.15); color: #c4b5fd; }
+.owm-col      { background: rgba(16, 185, 129, 0.15); color: #6ee7b7; }
+
+.flow-step {
+  padding: 8px 12px;
+  font-size: 0.82rem;
+  min-height: 36px;
+  border-left: 2px solid transparent;
+}
+
+.flow-step.browser-col  { border-left-color: rgba(59, 130, 246, 0.4); }
+.flow-step.backend-col  { border-left-color: rgba(139, 92, 246, 0.4); }
+.flow-step.owm-col      { border-left-color: rgba(16, 185, 129, 0.4); }
+
+.step-action { background: var(--clr-surface-2); border-radius: 4px; }
+.step-cache  { border: 1px dashed #fbbf24; border-radius: 4px; background: rgba(251,191,36,0.05); }
+.step-miss   { border-radius: 4px; }
+
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  background: var(--clr-primary);
+  color: #0f172a;
+  border-radius: 50%;
+  font-size: 0.68rem;
+  font-weight: 700;
+  margin-right: 6px;
+  flex-shrink: 0;
+}
+
+.badge {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  margin-right: 6px;
+}
+
+.badge.miss { background: #f87171; color: #0f172a; }
+.badge.hit  { background: #34d399; color: #0f172a; }
+
+.flow-arrow-row {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
+  padding: 6px 0;
+}
+
+.arrow-span-2 {
+  grid-column: span 2;
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--clr-primary);
+  font-family: monospace;
+  background: rgba(56, 189, 248, 0.07);
+  padding: 4px 10px;
+  border-radius: 4px;
+  border: 1px solid rgba(56, 189, 248, 0.2);
+}
+
+/* ── JSON payload grid ────────────────────────────────────── */
+.payload-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.payload-box {
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.payload-label {
+  padding: 8px 14px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: var(--clr-surface-2);
+  color: var(--clr-muted);
+  border-bottom: 1px solid var(--clr-border);
+}
+
+.code-block {
+  background: #0b1120;
+  color: #e2e8f0;
+  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
+  font-size: 0.8rem;
+  padding: 16px;
+  overflow-x: auto;
+  line-height: 1.6;
+  white-space: pre;
+  margin: 0;
+}
+
+.tree-block {
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius);
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 680px) {
+  .payload-grid { grid-template-columns: 1fr; }
+  .backend-pipeline { flex-direction: column; }
+  .pipe-arrow { transform: rotate(90deg); }
+  .component-row { flex-direction: column; }
+}

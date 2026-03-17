@@ -1,0 +1,59 @@
+/* ============================================================
+   Tablet  (≤ 700px)
+   ============================================================ */
+@media (max-width: 700px) {
+  .current-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .forecast-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .forecast-tile:nth-child(n + 4) {
+    display: none;
+  }
+
+  .temperature {
+    font-size: 2.8rem;
+  }
+}
+
+/* ============================================================
+   Mobile  (≤ 480px)
+   ============================================================ */
+@media (max-width: 480px) {
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .search-bar {
+    flex-wrap: wrap;
+  }
+
+  .search-bar input {
+    width: 100%;
+  }
+
+  .forecast-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .forecast-tile:nth-child(n + 3) {
+    display: none;
+  }
+
+  .current-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .city-name {
+    font-size: 1.2rem;
+  }
+
+  .temperature {
+    font-size: 2.4rem;
+  }
+}

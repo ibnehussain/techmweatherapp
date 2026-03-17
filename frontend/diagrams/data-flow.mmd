@@ -1,0 +1,26 @@
+sequenceDiagram
+    autonumber
+    actor User
+    participant Browser as Frontend (HTML/CSS/JS)
+    participant Flask as Flask Backend
+    participant Cache as TTL Cache
+    participant OWM as OpenWeatherMap API
+
+    User->>Browser: Enter city name and click Search
+    Browser->>Flask: GET /api/weather?city=London&units=metric
+    Flask->>Flask: Validate query params
+    Flask->>Cache: Lookup city:units
+
+    alt Cache hit
+        Cache-->>Flask: Cached weather payload
+    else Cache miss
+        Cache-->>Flask: No cached data
+        Flask->>OWM: GET weather endpoint with API key
+        OWM-->>Flask: Raw weather JSON
+        Flask->>Flask: Transform response shape
+        Flask->>Cache: Store payload with TTL
+    end
+
+    Flask-->>Browser: JSON weather response
+    Browser->>Browser: Render current weather and forecast
+    Browser-->>User: Updated dashboard view

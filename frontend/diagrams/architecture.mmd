@@ -1,0 +1,28 @@
+flowchart TB
+    subgraph Browser[User Browser]
+        HTML[index.html]
+        CSS[style.css]
+        JS[app.js / api.js / ui.js]
+        UI[Search UI]
+        HTML --> UI
+        CSS --> UI
+        JS --> UI
+    end
+
+    subgraph Backend[Flask Backend]
+        Route[/GET /api/weather?city=.../]
+        Validate[Input validation]
+        Cache[TTL cache]
+        Service[weather_service.py]
+        Env[.env API key]
+
+        Route --> Validate --> Cache --> Service
+        Env --> Service
+    end
+
+    OWM[OpenWeatherMap API]
+
+    UI -->|HTTP GET city name| Route
+    Service -->|HTTPS request with API key| OWM
+    OWM -->|Raw weather JSON| Service
+    Service -->|Normalized JSON response| UI

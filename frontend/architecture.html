@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Architecture &amp; Data Flow — Weather Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/architecture.css" />
+</head>
+<body>
+  <div class="app-wrapper">
+
+    <header class="header">
+      <h1 class="logo">&#9925; Weather Dashboard</h1>
+      <a href="index.html" class="back-link">&#8592; Back to Dashboard</a>
+    </header>
+
+    <h2 class="page-title">Architecture &amp; Data Flow</h2>
+
+    <!-- ── Section 1: High-Level Architecture ─────────────────────────── -->
+    <section class="diagram-section">
+      <h3 class="diagram-title">1 — High-Level Architecture</h3>
+      <p class="diagram-desc">
+        Three independent layers: the user's browser, the Python Flask backend,
+        and the third-party OpenWeatherMap API. The browser never contacts the
+        weather API directly — all calls are proxied through the backend, keeping
+        the API key secret.
+      </p>
+
+      <div class="arch-diagram">
+
+        <!-- Layer: Browser -->
+        <div class="layer layer-browser">
+          <div class="layer-label">USER'S BROWSER</div>
+          <div class="layer-inner">
+            <div class="component-row">
+              <div class="component">
+                <div class="comp-icon">&#128196;</div>
+                <div class="comp-name">index.html</div>
+                <div class="comp-sub">Structure</div>
+              </div>
+              <div class="component">
+                <div class="comp-icon">&#127912;</div>
+                <div class="comp-name">style.css</div>
+                <div class="comp-sub">Styling</div>
+              </div>
+              <div class="component">
+                <div class="comp-icon">&#9881;</div>
+                <div class="comp-name">app.js</div>
+                <div class="comp-sub">Fetch + Render</div>
+              </div>
+            </div>
+            <div class="layer-note">User types city → JS sends HTTP GET</div>
+          </div>
+        </div>
+
+        <!-- Arrow down -->
+        <div class="flow-arrow">
+          <div class="arrow-label">HTTP GET /api/weather?city=London</div>
+          <div class="arrow-line">&#8595;</div>
+        </div>
+
+        <!-- Layer: Flask Backend -->
+        <div class="layer layer-backend">
+          <div class="layer-label">PYTHON FLASK BACKEND</div>
+          <div class="layer-inner">
+            <div class="backend-pipeline">
+              <div class="pipe-step">
+                <div class="pipe-icon">&#128268;</div>
+                <div class="pipe-name">Route</div>
+                <div class="pipe-sub">routes/weather.py</div>
+              </div>
+              <div class="pipe-arrow">&#8594;</div>
+              <div class="pipe-step">
+                <div class="pipe-icon">&#10003;</div>
+                <div class="pipe-name">Validate</div>
+                <div class="pipe-sub">Input sanitisation</div>
+              </div>
+              <div class="pipe-arrow">&#8594;</div>
+              <div class="pipe-step highlight-cache">
+                <div class="pipe-icon">&#9889;</div>
+                <div class="pipe-name">Cache</div>
+                <div class="pipe-sub">TTL 10 min</div>
+              </div>
+              <div class="pipe-arrow">&#8594;</div>
+              <div class="pipe-step">
+                <div class="pipe-icon">&#128640;</div>
+                <div class="pipe-name">Service</div>
+                <div class="pipe-sub">weather_service.py</div>
+              </div>
+            </div>
+            <div class="layer-note env-note">&#128274; API key loaded from .env — never sent to browser</div>
+          </div>
+        </div>
+
+        <!-- Arrow down -->
+        <div class="flow-arrow">
+          <div class="arrow-label">HTTPS GET api.openweathermap.org?q=London&amp;appid=***</div>
+          <div class="arrow-line">&#8595;</div>
+        </div>
+
+        <!-- Layer: OWM -->
+        <div class="layer layer-owm">
+          <div class="layer-label">OPENWEATHERMAP API (3rd Party)</div>
+          <div class="layer-inner owm-inner">
+            <div class="comp-icon large">&#127780;</div>
+            <div class="owm-text">Returns raw JSON with current weather &amp; forecast data</div>
+          </div>
+        </div>
+
+      </div><!-- /.arch-diagram -->
+    </section>
+
+    <!-- ── Section 2: Data Flow ─────────────────────────────────────────── -->
+    <section class="diagram-section">
+      <h3 class="diagram-title">2 — Detailed Data Flow</h3>
+      <p class="diagram-desc">
+        Step-by-step sequence of a single search request, including the cache
+        hit/miss branch and the final DOM render.
+      </p>
+
+      <div class="flow-diagram">
+        <div class="flow-columns">
+
+          <!-- Column headers -->
+          <div class="flow-col-header browser-col">BROWSER (JS)</div>
+          <div class="flow-col-header backend-col">FLASK BACKEND</div>
+          <div class="flow-col-header owm-col">OPENWEATHERMAP</div>
+
+          <!-- Step 1 -->
+          <div class="flow-step browser-col step-action">
+            <span class="step-num">1</span> User types <code>"London"</code>
+          </div>
+          <div class="flow-step backend-col"></div>
+          <div class="flow-step owm-col"></div>
+
+          <!-- Step 2 -->
+          <div class="flow-step browser-col step-action">
+            <span class="step-num">2</span>
+            <code>fetch('/api/weather?city=London')</code>
+          </div>
+          <div class="flow-step backend-col"></div>
+          <div class="flow-step owm-col"></div>
+
+          <!-- Arrow row -->
+          <div class="flow-arrow-row">
+            <div class="arrow-span-2">&#8594; GET /api/weather?city=London &#8594;</div>
+            <div></div>
+          </div>
+
+          <!-- Step 3-4 -->
+          <div class="flow-step browser-col"></div>
+          <div class="flow-step backend-col step-action">
+            <span class="step-num">3</span> Validate input
+          </div>
+          <div class="flow-step owm-col"></div>
+
+          <div class="flow-step browser-col"></div>
+          <div class="flow-step backend-col step-action step-cache">
+            <span class="step-num">4</span> Check cache for key <code>"London:metric"</code>
+          </div>
+          <div class="flow-step owm-col"></div>
+
+          <!-- Cache miss branch -->
+          <div class="flow-step browser-col"></div>
+          <div class="flow-step backend-col step-miss">
+            <span class="badge miss">MISS</span> Call OWM API
+          </div>
+          <div class="flow-step owm-col"></div>
+
+          <!-- Arrow to OWM -->
+          <div class="flow-arrow-row">
+            <div></div>
+            <div class="arrow-span-2">&#8594; HTTPS GET api.openweathermap.org &#8594;</div>
+          </div>
+
+          <!-- Step 5 -->
+          <div class="flow-step browser-col"></div>
+          <div class="flow-step backend-col"></div>
+          <div class="flow-step owm-col step-action">
+            <span class="step-num">5</span> Process &amp; return raw JSON
+          </div>
+
+          <!-- Arrow back -->
+          <div class="flow-arrow-row">
+            <div></div>
+            <div class="arrow-span-2">&#8592; raw JSON response &#8592;</div>
+          </div>
+
+          <!-- Steps 6-8 -->
+          <div class="flow-step browser-col"></div>
+          <div class="flow-step backend-col step-action">
+            <span class="step-num">6</span> Transform &amp; shape data
+          </div>
+          <div class="flow-step owm-col"></div>
+
+          <div class="flow-step browser-col"></div>
+          <div class="flow-step backend-col step-action step-cache">
+            <span class="step-num">7</span> Store in cache (TTL: 10 min)
+          </div>
+          <div class="flow-step owm-col"></div>
+
+          <!-- Arrow back to browser -->
+          <div class="flow-arrow-row">
+            <div class="arrow-span-2">&#8592; 200 OK + JSON payload &#8592;</div>
+            <div></div>
+          </div>
+
+          <!-- Step 9 -->
+          <div class="flow-step browser-col step-action">
+            <span class="step-num">8</span> Render temperature, condition,
+            forecast &amp; icons to DOM
+          </div>
+          <div class="flow-step backend-col"></div>
+          <div class="flow-step owm-col"></div>
+
+        </div><!-- /.flow-columns -->
+      </div><!-- /.flow-diagram -->
+    </section>
+
+    <!-- ── Section 3: JSON Payload ─────────────────────────────────────── -->
+    <section class="diagram-section">
+      <h3 class="diagram-title">3 — JSON Payload Structure</h3>
+      <p class="diagram-desc">Shape of the JSON the Flask backend returns to the browser.</p>
+
+      <div class="payload-grid">
+        <div class="payload-box">
+          <div class="payload-label">Request — Frontend &#8594; Backend</div>
+          <pre class="code-block">GET /api/weather?city=London&amp;units=metric
+GET /api/forecast?city=London&amp;units=metric</pre>
+        </div>
+
+        <div class="payload-box">
+          <div class="payload-label">Response — Backend &#8594; Frontend</div>
+          <pre class="code-block">{
+  "city": "London",
+  "country": "GB",
+  "current": {
+    "temperature": 12,
+    "feels_like": 9,
+    "condition": "Cloudy",
+    "icon": "04d",
+    "humidity": 78,
+    "wind_speed": 14,
+    "pressure": 1012,
+    "visibility": 10,
+    "temp_unit": "°C",
+    "wind_unit": "km/h"
+  },
+  "forecast": [
+    { "date": "2026-03-17", "high": 14, "low": 8,
+      "condition": "Rain", "icon": "10d" }
+  ],
+  "units": "metric",
+  "last_updated": "2026-03-16T10:30:00Z"
+}</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Section 4: Folder Structure ────────────────────────────────── -->
+    <section class="diagram-section">
+      <h3 class="diagram-title">4 — Backend Folder Structure</h3>
+      <pre class="code-block tree-block">techmmarch/
+├── backend/
+│   ├── app.py                  ← Flask entry point, registers blueprints
+│   ├── config.py               ← Loads .env (API key, cache TTL, port)
+│   ├── requirements.txt
+│   ├── .env                    ← Secrets — never committed
+│   ├── .env.example            ← Safe template
+│   ├── routes/
+│   │   └── weather.py          ← GET /api/weather, GET /api/forecast
+│   ├── services/
+│   │   └── weather_service.py  ← OWM calls &amp; data transformation
+│   ├── cache/
+│   │   └── cache_manager.py    ← TTLCache wrapper
+│   └── tests/
+│       ├── test_weather.py
+│       └── test_service.py
+└── frontend/
+    ├── index.html
+    ├── architecture.html       ← This page
+    ├── css/  style.css · components.css · responsive.css · architecture.css
+    ├── js/   app.js · api.js · ui.js · storage.js
+    └── assets/icons/</pre>
+    </section>
+
+  </div><!-- /.app-wrapper -->
+</body>
+</html>

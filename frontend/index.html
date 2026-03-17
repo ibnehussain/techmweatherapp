@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="app-wrapper">
+
+    <!-- Header -->
+    <header class="header">
+      <h1 class="logo">&#9925; Weather Dashboard</h1>
+      <nav class="header-nav">
+        <a href="architecture.html" class="arch-link" aria-label="View architecture diagram">&#128202; Architecture</a>
+        <div class="unit-toggle">
+        <button id="btn-celsius" class="unit-btn active" aria-label="Switch to Celsius">°C</button>
+        <span class="divider">|</span>
+        <button id="btn-fahrenheit" class="unit-btn" aria-label="Switch to Fahrenheit">°F</button>
+      </div>
+      </nav>
+    </header>
+
+    <!-- Search -->
+    <section class="search-section" aria-label="City search">
+      <div class="search-bar">
+        <input
+          type="text"
+          id="city-input"
+          placeholder="Search city (e.g. London, New York)…"
+          aria-label="City name"
+          autocomplete="off"
+        />
+        <button id="search-btn" aria-label="Search weather">Search</button>
+        <button id="geo-btn" aria-label="Use my location" title="Use my location">&#x1F4CD;</button>
+      </div>
+      <div id="error-msg" class="error-msg" role="alert" aria-live="polite" hidden></div>
+    </section>
+
+    <!-- Main content -->
+    <main class="main-content" id="main-content" hidden>
+
+      <!-- Current weather card -->
+      <section class="card current-card" aria-label="Current weather">
+        <div class="current-header">
+          <div>
+            <h2 id="city-name" class="city-name"></h2>
+            <p id="last-updated" class="last-updated"></p>
+          </div>
+          <img id="weather-icon" class="weather-icon" src="" alt="" />
+        </div>
+        <div class="current-body">
+          <p id="temperature" class="temperature"></p>
+          <p id="condition" class="condition"></p>
+          <p id="feels-like" class="feels-like"></p>
+        </div>
+        <div class="current-stats">
+          <div class="stat"><span class="stat-label">Humidity</span><span id="humidity" class="stat-value"></span></div>
+          <div class="stat"><span class="stat-label">Wind</span><span id="wind-speed" class="stat-value"></span></div>
+          <div class="stat"><span class="stat-label">Pressure</span><span id="pressure" class="stat-value"></span></div>
+          <div class="stat"><span class="stat-label">Visibility</span><span id="visibility" class="stat-value"></span></div>
+        </div>
+      </section>
+
+      <!-- 5-day forecast -->
+      <section class="card forecast-card" aria-label="5-day forecast">
+        <h3 class="section-title">5-Day Forecast</h3>
+        <div id="forecast-grid" class="forecast-grid"></div>
+      </section>
+
+    </main>
+
+    <!-- Skeleton loader -->
+    <div id="skeleton" class="skeleton-wrapper" hidden>
+      <div class="skeleton skeleton-card large"></div>
+      <div class="skeleton skeleton-card small"></div>
+    </div>
+
+    <!-- Favorites -->
+    <aside class="favorites-panel" aria-label="Saved locations">
+      <h3 class="section-title">Favorites</h3>
+      <ul id="favorites-list" class="favorites-list"></ul>
+    </aside>
+
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

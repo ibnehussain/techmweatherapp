@@ -1,0 +1,232 @@
+/* ============================================================
+   Base reset & variables
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --clr-bg: #0f172a;
+  --clr-surface: #1e293b;
+  --clr-surface-2: #273549;
+  --clr-primary: #38bdf8;
+  --clr-primary-dark: #0ea5e9;
+  --clr-text: #f1f5f9;
+  --clr-muted: #94a3b8;
+  --clr-error: #f87171;
+  --clr-border: #334155;
+  --radius: 12px;
+  --shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+  --font: 'Segoe UI', system-ui, sans-serif;
+}
+
+body {
+  background-color: var(--clr-bg);
+  color: var(--clr-text);
+  font-family: var(--font);
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+/* ============================================================
+   Layout
+   ============================================================ */
+.app-wrapper {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--clr-primary);
+  letter-spacing: -0.5px;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.arch-link {
+  color: var(--clr-muted);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 6px 10px;
+  border: 1px solid var(--clr-border);
+  border-radius: 8px;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.arch-link:hover {
+  color: var(--clr-primary);
+  border-color: var(--clr-primary);
+}
+
+.main-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ============================================================
+   Typography helpers
+   ============================================================ */
+.section-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--clr-muted);
+  margin-bottom: 14px;
+}
+
+/* ============================================================
+   Search
+   ============================================================ */
+.search-section {
+  margin-bottom: 24px;
+}
+
+.search-bar {
+  display: flex;
+  gap: 8px;
+}
+
+.search-bar input {
+  flex: 1;
+  padding: 12px 16px;
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius);
+  color: var(--clr-text);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.search-bar input:focus {
+  border-color: var(--clr-primary);
+}
+
+.search-bar button {
+  padding: 12px 20px;
+  background: var(--clr-primary);
+  color: #0f172a;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.search-bar button:hover {
+  background: var(--clr-primary-dark);
+}
+
+#geo-btn {
+  font-size: 1.2rem;
+  padding: 12px 14px;
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  color: var(--clr-text);
+}
+
+#geo-btn:hover {
+  border-color: var(--clr-primary);
+  background: var(--clr-surface-2);
+}
+
+.error-msg {
+  margin-top: 8px;
+  color: var(--clr-error);
+  font-size: 0.9rem;
+}
+
+/* ============================================================
+   Unit toggle
+   ============================================================ */
+.unit-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: 8px;
+  padding: 4px 8px;
+}
+
+.unit-btn {
+  background: none;
+  border: none;
+  color: var(--clr-muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 4px;
+  transition: color 0.2s, background 0.2s;
+}
+
+.unit-btn.active {
+  color: var(--clr-primary);
+  background: var(--clr-surface-2);
+}
+
+.divider {
+  color: var(--clr-border);
+  user-select: none;
+}
+
+/* ============================================================
+   Skeleton loader
+   ============================================================ */
+.skeleton-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--clr-surface) 25%, var(--clr-surface-2) 50%, var(--clr-surface) 75%);
+  background-size: 200% 100%;
+  border-radius: var(--radius);
+  animation: shimmer 1.4s infinite;
+}
+
+.skeleton-card.large  { height: 200px; }
+.skeleton-card.small  { height: 120px; }
+
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ============================================================
+   Favorites panel
+   ============================================================ */
+.favorites-panel {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--clr-border);
+}
+
+.favorites-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
